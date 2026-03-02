@@ -1,0 +1,24 @@
+@if (user()) {
+  <div class="modal" (click)="close.emit()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <span class="close-button" (click)="close.emit()">&times;</span>
+      <h2>Detalles del Usuario</h2>
+      <div id="modal-body">
+        <p><strong>ID</strong><span>{{ user()!.id }}</span></p>
+        <p><strong>Código</strong><span>{{ user()!.student_code }}</span></p>
+        <p><strong>Nombre</strong><span>{{ user()!.first_name }} {{ user()!.last_name }}</span></p>
+        <p><strong>Email</strong><span>{{ user()!.email }}</span></p>
+        <p><strong>Documento</strong><span>{{ user()!.document_type }} {{ user()!.document_number }}</span></p>
+        <p><strong>Teléfono</strong><span>{{ user()!.phone }}</span></p>
+        <p><strong>Ciudad</strong><span>{{ user()!.city }}</span></p>
+        <p><strong>Programa</strong><span>{{ user()!.program }}</span></p>
+        <p><strong>Semestre</strong><span>{{ user()!.semester }}</span></p>
+        <p><strong>Estado</strong><span>{{ user()!.status }}</span></p>
+        <p><strong>Nacimiento</strong><span>{{ user()!.birth_date }}</span></p>
+        <p><strong>Género</strong><span>{{ user()!.gender }}</span></p>
+        <p><strong>Creado</strong><span>{{ user()!.created_at }}</span></p>
+        <p><strong>Actualizado</strong><span>{{ user()!.updated_at ?? 'N/A' }}</span></p>
+      </div>
+    </div>
+  </div>
+}

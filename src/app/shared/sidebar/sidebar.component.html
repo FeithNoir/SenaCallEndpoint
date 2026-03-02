@@ -1,0 +1,59 @@
+<aside class="sidebar">
+  <h2>Acciones</h2>
+
+  <!-- Sección Pública -->
+  <div class="section-group">
+    <p class="section-label">
+      API <span class="badge">PÚBLICA</span>
+    </p>
+
+    <button class="btn-list" (click)="listPublicUsers.emit()">
+      Listar Usuarios
+    </button>
+
+    <div class="form-group">
+      <div class="input-wrapper">
+        <input
+          type="number"
+          placeholder="ID de usuario"
+          [value]="publicId()"
+          (input)="publicId.set($any($event.target).value)"
+        />
+      </div>
+      <button class="btn-search" (click)="onSearchPublic()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        Buscar por ID
+      </button>
+    </div>
+  </div>
+
+  <!-- Sección Protegida -->
+  <div class="section-group">
+    <p class="section-label protected">
+      API <span class="badge">PROTEGIDA</span>
+    </p>
+
+    <button class="btn-list protected" (click)="listProtectedUsers.emit()">
+      Listar Usuarios
+    </button>
+
+    <div class="form-group">
+      <div class="input-wrapper">
+        <input
+          type="number"
+          placeholder="ID de usuario"
+          [value]="protectedId()"
+          (input)="protectedId.set($any($event.target).value)"
+        />
+      </div>
+      <button class="btn-search" (click)="onSearchProtected()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        Buscar por ID
+      </button>
+    </div>
+  </div>
+</aside>
